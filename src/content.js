@@ -33,20 +33,20 @@ export const content = {
       menuClose: 'إغلاق القائمة',
     },
     hero: {
-      eyebrow: 'تصوّر واجهة لاستوديو رقمي · عربي أولًا',
+      eyebrow: 'تصوّر واجهة لاستوديو رقمي، عربي أولًا',
       lead: 'من فكرة مبهمة',
       accent: 'إلى تجربة واضحة',
       description:
         'أُفُق نموذج تفاعلي يختبر كيف يمكن تقديم استوديو للاستراتيجية والتصميم الرقمي. هذا الإصدار واجهة عرض فقط؛ لا حسابات، لا مدفوعات، ولا ادعاءات عن عملاء أو نتائج تشغيلية.',
       primary: 'استكشف السرد البصري',
       secondary: 'أنشئ موجزًا محليًا',
-      trust: 'Frontend فقط · لا يجمع بيانات · الفيديوهات للعرض البصري',
+      trust: ['واجهة أمامية فقط', 'لا يجمع بيانات', 'الفيديوهات للعرض البصري'],
     },
     stats: [
-      { value: '02', label: 'العربية والإنجليزية' },
-      { value: 'RTL/LTR', label: 'اتجاه متزامن' },
-      { value: 'LOCAL', label: 'الموجز داخل المتصفح' },
-      { value: '0', label: 'حسابات أو مدفوعات' },
+      { label: 'اللغات', value: 'العربية والإنجليزية' },
+      { label: 'الاتجاه', value: 'يمين ويسار بتزامن' },
+      { label: 'الموجز', value: 'يبقى داخل المتصفح' },
+      { label: 'الحسابات والمدفوعات', value: 'لا توجد' },
     ],
     approach: {
       eyebrow: 'المنهج المقترح',
@@ -76,7 +76,7 @@ export const content = {
       title: 'هوية تستلهم اتساع الأفق، لا دراسة حالة مختلقة.',
       description:
         'المشهد التالي مادة تجريبية لاختبار الحركة والتباين والنص العربي فوق الفيديو. لا يمثل مشروع عميل أو نتيجة تجارية.',
-      badge: 'VISUAL CONCEPT',
+      badge: 'مادة بصرية تجريبية، لا مشروع عميل',
     },
     philosophy: {
       eyebrow: 'فصل واضح بين الرؤية والتنفيذ',
@@ -149,7 +149,7 @@ export const content = {
     },
     footer: {
       description: 'تصوّر Frontend ثنائي اللغة لهوية استوديو رقمي ناشئ.',
-      trust: 'لا حسابات · لا مدفوعات · لا إرسال بيانات',
+      trust: ['لا حسابات', 'لا مدفوعات', 'لا إرسال بيانات'],
       rights: '© 2026 AFOQ Interface Concept. MIT License.',
     },
   },
@@ -180,13 +180,13 @@ export const content = {
         'AFOQ is an interactive concept for positioning a digital strategy and design studio. This version is a frontend demo only: no accounts, payments, client claims, or operational results.',
       primary: 'Explore the visual story',
       secondary: 'Build a local brief',
-      trust: 'Frontend only · No data collection · Visual demo footage',
+      trust: ['Frontend only', 'No data collection', 'Visual demo footage'],
     },
     stats: [
-      { value: '02', label: 'Arabic and English' },
-      { value: 'RTL/LTR', label: 'Synchronized direction' },
-      { value: 'LOCAL', label: 'Browser-only brief' },
-      { value: '0', label: 'Accounts or payments' },
+      { label: 'Languages', value: 'Arabic and English' },
+      { label: 'Direction', value: 'RTL and LTR in sync' },
+      { label: 'Brief', value: 'Stays in your browser' },
+      { label: 'Accounts and payments', value: 'None' },
     ],
     approach: {
       eyebrow: 'Proposed approach',
@@ -216,7 +216,7 @@ export const content = {
       title: 'An identity inspired by open horizons—not a fabricated case study.',
       description:
         'The following footage tests motion, contrast, and bilingual content over video. It does not represent a client project or commercial result.',
-      badge: 'VISUAL CONCEPT',
+      badge: 'Experimental footage, not a client project',
     },
     philosophy: {
       eyebrow: 'A clear line between vision and delivery',
@@ -289,7 +289,7 @@ export const content = {
     },
     footer: {
       description: 'A bilingual frontend concept for an emerging digital studio identity.',
-      trust: 'No accounts · No payments · No data submission',
+      trust: ['No accounts', 'No payments', 'No data submission'],
       rights: '© 2026 AFOQ Interface Concept. MIT License.',
     },
   },

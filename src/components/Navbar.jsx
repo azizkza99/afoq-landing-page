@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { CloseIcon, GlobeIcon, MenuIcon } from './Icons'
+import BrandMark from './BrandMark'
+import { CloseIcon, MenuIcon } from './Icons'
 
 export default function Navbar({ copy, onToggleLanguage }) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -25,20 +26,18 @@ export default function Navbar({ copy, onToggleLanguage }) {
   }
 
   return (
-    <header className="absolute inset-x-0 top-0 z-40 px-4 py-5 sm:px-6">
+    <header className="absolute inset-x-0 top-0 z-40 px-5 py-4 sm:px-8">
       <nav
-        className="glass mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full px-4 sm:px-6"
+        className="mx-auto flex h-14 max-w-6xl items-center justify-between"
         aria-label={copy.nav.primaryLabel}
       >
         <a
           href="#top"
           onClick={() => setMenuOpen(false)}
-          className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+          className="flex items-center gap-2 rounded-md"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber-300/30 bg-amber-300/10 text-amber-300">
-            <GlobeIcon size={18} />
-          </span>
-          <span className="font-bold tracking-[0.08em] text-white">{copy.brand}</span>
+          <BrandMark />
+          <span className="text-lg font-semibold text-sand">{copy.brand}</span>
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
@@ -46,7 +45,7 @@ export default function Navbar({ copy, onToggleLanguage }) {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-md text-xs font-semibold text-white/65 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              className="rounded-md text-sm text-sand/80 transition-colors hover:text-sand"
             >
               {link.label}
             </a>
@@ -58,14 +57,14 @@ export default function Navbar({ copy, onToggleLanguage }) {
             type="button"
             onClick={toggleLanguage}
             aria-label={copy.nav.languageLabel}
-            className="rounded-full px-3 py-2 text-xs font-bold text-amber-200 transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+            className="rounded-md px-3 py-2 text-sm font-medium text-ember-soft transition-colors hover:bg-sand/10"
             dir="ltr"
           >
             {copy.nav.language}
           </button>
           <a
             href="#brief"
-            className="hidden rounded-full bg-amber-300 px-5 py-2.5 text-xs font-bold text-neutral-950 transition hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-100 sm:block"
+            className="hidden rounded-md border border-sand/35 px-4 py-2 text-sm font-medium text-sand backdrop-blur-sm transition-colors hover:border-sand hover:bg-sand/10 sm:block"
           >
             {copy.nav.brief}
           </a>
@@ -75,7 +74,7 @@ export default function Navbar({ copy, onToggleLanguage }) {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? copy.nav.menuClose : copy.nav.menuOpen}
-            className="rounded-full p-2 text-white md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+            className="rounded-md p-2 text-sand md:hidden"
           >
             {menuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
           </button>
@@ -85,14 +84,14 @@ export default function Navbar({ copy, onToggleLanguage }) {
       {menuOpen ? (
         <div
           id="mobile-navigation"
-          className="glass mx-auto mt-3 flex max-w-6xl flex-col rounded-3xl p-3 md:hidden"
+          className="rise-in mx-auto mt-2 flex max-w-6xl flex-col rounded-md border border-horizon bg-dusk/95 p-2 backdrop-blur-lg md:hidden"
         >
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="rounded-2xl px-4 py-3 text-sm font-semibold text-white/75 transition hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              className="rounded px-4 py-3 text-base text-sand transition-colors hover:bg-sand/5"
             >
               {link.label}
             </a>
@@ -100,7 +99,7 @@ export default function Navbar({ copy, onToggleLanguage }) {
           <a
             href="#brief"
             onClick={() => setMenuOpen(false)}
-            className="mt-2 rounded-2xl bg-amber-300 px-4 py-3 text-center text-sm font-bold text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-100"
+            className="mt-2 rounded bg-ember px-4 py-3 text-center text-sm font-semibold text-dusk"
           >
             {copy.nav.brief}
           </a>
