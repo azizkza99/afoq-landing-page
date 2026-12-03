@@ -2,7 +2,7 @@
 
 A bilingual digital-strategy and experience-studio interface designed around Arabic-first UX, honest product boundaries, and performance-conscious motion.
 
-**Live demo:** [afoq-landing-page.vercel.app](https://afoq-landing-page.vercel.app/)
+**Live demo:** [afoq-landing-page-alpha.vercel.app](https://afoq-landing-page-alpha.vercel.app/)
 
 ## Overview
 

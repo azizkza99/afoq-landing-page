@@ -1,54 +1,66 @@
 import { media } from '../content'
-import { ArrowDownIcon, SparklesIcon } from './Icons'
 import OptimizedVideo from './OptimizedVideo'
 
-export default function Hero({ copy, lang }) {
+export default function Hero({ copy }) {
   return (
-    <section
-      id="top"
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#07080c] px-4 pb-24 pt-36 sm:px-6"
-    >
-      <div className="media-fallback absolute inset-0" aria-hidden="true" />
+    <section id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden">
+      <div className="media-fallback absolute inset-0 -z-10" aria-hidden="true" />
       <OptimizedVideo
         src={media.hero.video}
         poster={media.hero.poster}
         priority
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,8,12,.42),rgba(7,8,12,.72)_58%,#07080c)]" aria-hidden="true" />
-      <div className="orb -left-24 top-24 h-72 w-72 bg-indigo-500/20" aria-hidden="true" />
-      <div className="orb -right-20 bottom-20 h-80 w-80 bg-amber-300/15" aria-hidden="true" />
+      <div
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,22,35,.55)_0%,rgba(15,22,35,.15)_38%,rgba(15,22,35,.72)_72%,#0F1623_100%)]"
+        aria-hidden="true"
+      />
 
-      <div className="relative mx-auto w-full max-w-6xl text-center">
-        <div className="mx-auto max-w-4xl">
-          <p className="glass mx-auto inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-bold tracking-[0.12em] text-amber-200 sm:text-xs">
-            <SparklesIcon size={14} />
-            {copy.hero.eyebrow}
-          </p>
-          <h1 className="mt-7 text-balance text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-8xl">
-            {copy.hero.lead}{' '}
-            <span className="text-gradient block sm:inline">{copy.hero.accent}</span>
+      <div className="mx-auto w-full max-w-6xl px-5 pb-10 pt-36 sm:px-8">
+        <div className="max-w-4xl">
+          <p className="rise-after-horizon text-sm text-ember-soft">{copy.hero.eyebrow}</p>
+          <h1
+            id="hero-title"
+            className="rise-after-horizon mt-5 text-balance text-[2.6rem] font-semibold leading-[1.2] text-sand sm:text-6xl lg:text-[5.25rem] lg:leading-[1.12]"
+          >
+            {copy.hero.lead} {copy.hero.accent}
           </h1>
-          <p className="mx-auto mt-7 max-w-3xl text-sm leading-8 text-white/68 sm:text-base lg:text-lg">
+          <p className="rise-after-horizon-late mt-6 max-w-2xl text-base leading-8 text-sand/80 sm:text-lg">
             {copy.hero.description}
           </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="rise-after-horizon-late mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="#work"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-300 px-7 py-4 text-sm font-bold text-neutral-950 transition hover:-translate-y-0.5 hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-100 sm:w-auto"
+              className="rounded-md bg-ember px-7 py-3.5 text-center text-sm font-semibold text-dusk transition-colors hover:bg-ember-soft"
             >
               {copy.hero.primary}
-              <ArrowDownIcon size={17} direction={lang === 'ar' ? 'left' : 'right'} />
             </a>
             <a
               href="#brief"
-              className="glass w-full rounded-full px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:w-auto"
+              className="rounded-md border border-sand/30 px-7 py-3.5 text-center text-sm font-medium text-sand backdrop-blur-sm transition-colors hover:border-sand hover:bg-sand/5"
             >
               {copy.hero.secondary}
             </a>
           </div>
-          <p className="mt-7 text-xs text-white/45">{copy.hero.trust}</p>
+          <ul className="rise-after-horizon-late mt-6 flex flex-wrap gap-x-5 gap-y-1 text-xs text-sand/65">
+            {copy.hero.trust.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
+      </div>
+
+      {/* The horizon: a line across the full width, with the concept's facts resting on it. */}
+      <div className="relative">
+        <div className="horizon-draw absolute inset-x-0 top-0 h-px bg-gradient-to-r from-ember/0 via-ember to-ember/0" aria-hidden="true" />
+        <dl className="rise-after-horizon-late mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-5 px-5 py-7 sm:px-8 lg:grid-cols-4">
+          {copy.stats.map((item) => (
+            <div key={item.label}>
+              <dt className="text-xs text-sand-dim">{item.label}</dt>
+              <dd className="mt-1 text-sm font-medium text-sand">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

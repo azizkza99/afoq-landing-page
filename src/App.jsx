@@ -7,7 +7,6 @@ import Navbar from './components/Navbar'
 import Philosophy from './components/Philosophy'
 import Services from './components/Services'
 import Showcase from './components/Showcase'
-import StatsBar from './components/StatsBar'
 import { content } from './content'
 
 const LANGUAGE_KEY = 'afoq-language:v1'
@@ -47,7 +46,7 @@ export default function App() {
   }, [copy, lang])
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#07080c] text-white">
+    <div className="min-h-screen overflow-x-hidden bg-dusk text-sand">
       <a className="skip-link" href="#main-content">
         {copy.skip}
       </a>
@@ -58,12 +57,11 @@ export default function App() {
         }
       />
       <main id="main-content" tabIndex="-1">
-        <Hero copy={copy} lang={lang} />
-        <StatsBar items={copy.stats} lang={lang} />
+        <Hero copy={copy} />
         <Approach copy={copy} />
         <Showcase copy={copy} />
         <Philosophy copy={copy} />
-        <Services copy={copy} lang={lang} />
+        <Services copy={copy} />
         <BriefPlanner copy={copy} lang={lang} />
       </main>
       <Footer copy={copy} />
